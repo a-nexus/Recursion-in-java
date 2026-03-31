@@ -46,29 +46,51 @@
 
 //PRINT THE SUM OF N NATURAL NUMBER BY USING RECURSION
 
-import java.util.*;
-public class Recursions{
-    public static void printSum(int start,int end,int sum){
-              sum+=start;
+// import java.util.*;
+// public class Recursions{
+//     public static void printSum(int start,int end,int sum){
+//               sum+=start;
         
-        if(start==end){
-          System.out.println(sum);
-            return;
-        }
+//         if(start==end){
+//           System.out.println(sum);
+//             return;
+//         }
        
        
-        printSum(start+1,end,sum);
+//         printSum(start+1,end,sum);
             
 
 
+//     }
+//     public static void main(String[] args){
+//         Scanner sc=new Scanner(System.in);
+//         System.out.print("ENTER THE NUMBER WHERE YOU WANT TO START SUM:");
+//         int start=sc.nextInt();
+//         System.out.print("ENTER THE NUMBER WHERE YOU WANT TO END THE:");
+//         int end=sc.nextInt();
+//         int sum=0;
+//         printSum(start,end,sum);
+//     }
+// }
+
+
+//PRINT FACTORIAL OF N NUMBERS BY RECURSION
+
+import java.util.*;
+public class Recursions{
+    public static void printFactorial(int num,int end,int multi){
+        multi=multi*num;
+        if(num==end){
+            System.out.println(multi);
+            return;
+        }else{
+            printFactorial(num-1,end,multi);
+        }
     }
     public static void main(String[] args){
         Scanner sc=new Scanner(System.in);
-        System.out.print("ENTER THE NUMBER WHERE YOU WANT TO START SUM:");
-        int start=sc.nextInt();
-        System.out.print("ENTER THE NUMBER WHERE YOU WANT TO END THE:");
-        int end=sc.nextInt();
-        int sum=0;
-        printSum(start,end,sum);
+        System.out.print("ENTER THE NUMBER:");
+        int fact=sc.nextInt();
+        printFactorial(fact-1, 1, fact);
     }
 }
