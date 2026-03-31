@@ -23,23 +23,52 @@
 
 //NEXT QUESTION PRINT THE NUMBER FROM WHERE THE USER WANT AND WHERE TO END BY USING RECURSION
 
+// import java.util.*;
+// public class Recursions{
+//     public static void printNum(int start,int end){
+//         System.out.print(start+"\t");
+//         if(start==end){
+//             return;
+//         }else{
+//             printNum((start+1),end);
+//         }
+
+//     }
+//     public static void main(String[] args){
+//         Scanner sc=new Scanner(System.in);
+//         System.out.print("ENTER THE NUMBER WHERE YOU HAVE TO START THR PRINTING:");
+//         int start=sc.nextInt();
+//         System.out.print("ENTER THE NUMBER WHERE YOU HAVE TO END THE PRINTING:");
+//         int end=sc.nextInt();
+//         printNum(start,end);
+//     }
+// }
+
+//PRINT THE SUM OF N NATURAL NUMBER BY USING RECURSION
+
 import java.util.*;
 public class Recursions{
-    public static void printNum(int start,int end){
-        System.out.print(start+"\t");
+    public static void printSum(int start,int end,int sum){
+              sum+=start;
+        
         if(start==end){
+          System.out.println(sum);
             return;
-        }else{
-            printNum((start+1),end);
         }
+       
+       
+        printSum(start+1,end,sum);
+            
+
 
     }
     public static void main(String[] args){
         Scanner sc=new Scanner(System.in);
-        System.out.print("ENTER THE NUMBER WHERE YOU HAVE TO START THR PRINTING:");
+        System.out.print("ENTER THE NUMBER WHERE YOU WANT TO START SUM:");
         int start=sc.nextInt();
-        System.out.print("ENTER THE NUMBER WHERE YOU HAVE TO END THE PRINTING:");
+        System.out.print("ENTER THE NUMBER WHERE YOU WANT TO END THE:");
         int end=sc.nextInt();
-        printNum(start,end);
+        int sum=0;
+        printSum(start,end,sum);
     }
 }
