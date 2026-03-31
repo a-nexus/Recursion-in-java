@@ -76,21 +76,52 @@
 
 //PRINT FACTORIAL OF N NUMBERS BY RECURSION
 
+// import java.util.*;
+// public class Recursions{
+//     public static void printFactorial(int num,int end,int multi){
+//         multi=multi*num;
+//         if(num==end){
+//             System.out.println(multi);
+//             return;
+//         }else{
+//             printFactorial(num-1,end,multi);
+//         }
+//     }
+//     public static void main(String[] args){
+//         Scanner sc=new Scanner(System.in);
+//         System.out.print("ENTER THE NUMBER:");
+//         int fact=sc.nextInt();
+//         printFactorial(fact-1, 1, fact);
+//     }
+// }
+
+//PRINT THE FIBONACCI SEQUENCE TILL NTH TERM
+
 import java.util.*;
 public class Recursions{
-    public static void printFactorial(int num,int end,int multi){
-        multi=multi*num;
-        if(num==end){
-            System.out.println(multi);
+    public static void printFibonacci(int num,int arr[],int start){
+        arr[0]=0;
+        arr[1]=1;
+        if(start>=num){
             return;
-        }else{
-            printFactorial(num-1,end,multi);
+
         }
+        arr[start]=arr[start-1]+arr[start-2];
+        printFibonacci(num, arr, start+1);
+        
+
+        
     }
     public static void main(String[] args){
         Scanner sc=new Scanner(System.in);
-        System.out.print("ENTER THE NUMBER:");
-        int fact=sc.nextInt();
-        printFactorial(fact-1, 1, fact);
+        System.out.print("ENTER THE NUMBER WHERE YOU WANT TO PRINT FIBONACCI SERIES:");
+        int size=sc.nextInt();
+        int[] arr=new int[size];
+        int start=2;
+        printFibonacci(size, arr,start);
+        for(int i=0;i<size;i++){
+           System.out.print(arr[i]+"\t");
+        }
     }
+
 }
